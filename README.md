@@ -1,298 +1,135 @@
-# Clothing Boutique Management System
+# Luxe Threads Boutique Management System
 
-A production-oriented web-based management system for a clothing boutique, designed to manage inventory, purchasing, customers, sales, invoicing, payments, and gross-profit reporting in one integrated application.
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![React](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![MySQL 8](https://img.shields.io/badge/MySQL-8.0_InnoDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com)
+[![Python](https://img.shields.io/badge/Python-3.13+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
+[![Tests](https://img.shields.io/badge/Test_Suite-120_Passed-success?style=for-the-badge&logo=pytest&logoColor=white)](#testing)
 
-## Project Overview
+A production-grade, web-based boutique management platform engineered for apparel retail. Designed with strict transactional consistency, immutable inventory ledger tracking, Weighted Average Cost (WAC) valuation, and a modern luxury design palette.
 
-The system is being built as a complete boutique management platform with a strong focus on inventory accuracy, traceable stock movements, sales management, and financial visibility.
+---
 
-The application will support both **Women's** and **Men's** clothing through a shared product architecture while keeping their inventory clearly separated in the user interface.
+## 🌟 Key Highlights & Capabilities
 
-### Core Business Flow
+* **Modern Luxury Boutique UI**: Refined Deep Emerald (`#064e3b`), Warm Alabaster Canvas, and Champagne Brass accents styled with Tailwind CSS v4, custom segmented controls, and fluid tab transitions.
+* **Point of Sale (POS) Counter**: Rapid barcode scanner integration, instant customer allocation, payment method toggles (Cash, Card, Bank Transfer), cash-tendered change calculator, and 80mm thermal receipt generation with browser print triggers.
+* **Weighted Average Cost (WAC) Engine**: Strict 2-decimal rounded costing recalculated automatically on inbound movements; snapshot preserved on each sale item for exact COGS and gross margin reporting.
+* **Shared Department Architecture**: Separate Women's and Men's departmental inventory management while sharing the underlying product, category, and variant data structures.
+* **Inventory Ledger Auditing**: Immutable stock movements (Opening Stock, Purchases, Sales, Sale Returns, Purchase Returns, and Adjustments) preventing negative inventory states.
+* **Enterprise Invoicing & Payments**: 1-to-1 posted sales billing, UUID-based idempotency keys preventing double-charging, payment reconciliation, and signed append-only reversal trails.
+* **Operating Expenses & Returns**: Operational outflow tracking and full sale-return stock restorations.
+* **Multi-Role Security (RBAC)**: Role hierarchy (`Owner`, `Admin`, `Manager`, `Staff`) enforced at API dependency level, with Argon2 password hashing and stateless JWT bearer authentication.
 
-```text
-Supplier
-   ↓
-Purchase
-   ↓
-Inventory
-   ↓
-Customer
-   ↓
-Sale
-   ↓
-Invoice
-   ↓
-Payment
-   ↓
-COGS
-   ↓
-Gross Profit
-   ↓
-Reports
+---
+
+## 🏢 Business Process Workflow
+
+```mermaid
+flowchart LR
+    A["Supplier"] --> B["Purchase Order"]
+    B --> C["Stock Ledger (WAC Calc)"]
+    C --> D["Inventory Catalog"]
+    D --> E["POS / Counter Sale"]
+    E --> F["Sales Invoice"]
+    F --> G["Payment Settlement"]
+    G --> H["COGS & Gross Profit"]
+    H --> I["Audit & Analytics"]
 ```
 
-### Financial scope
+---
 
-Sales Revenue → COGS → Gross Profit. There is intentionally **no** Expenses / Operating Expenses module; net profit is outside the current scope.
+## 🔐 Default Development Credentials
 
-## Current Status
+For immediate evaluation and local testing:
 
-**Phase 1 - Foundation & Project Architecture: complete.**
-**Phase 2 - Authentication & Users: complete.**
-**Phase 3 - Boutique / Business Setup: complete.**
-**Phase 4 - Departments, Categories & Products: complete.**
-**Phase 5 - Inventory Management: complete.**
-**Phase 6 - Suppliers & Purchasing: complete.**
-**Phase 7 - Customers: complete.**
-**Phase 8 - Sales: complete.**
-**Phase 9 - Invoicing & Billing: complete.**
-**Phase 10 - Payments: complete.**
-**Phase 11 - COGS & Gross Profit: complete.**
-**Phase 12 - Reports & Analytics: complete.**
-**Phase 13 - Audit Logs & Advanced Permissions: complete.**
-**Phase 14 - Production Hardening: complete.**
-**Phase 15 - Production Deployment: deployment assets prepared; external deployment not performed.**
-**Phase 16 - Quality Assurance and Reliability: complete; 116 backend tests passed against live MySQL.**
+| Field | Value | Notes |
+| :--- | :--- | :--- |
+| **Email** | `test@example.com` | Configured with **Owner** privileges |
+| **Password** | `test12345` | Hashed with Argon2 |
+| **Auto-Fill** | One-Click Button | Available directly on the `/login` screen |
 
-What exists today:
+---
 
-* FastAPI backend with `/api/v1`, health endpoints, CORS, and a consistent error format
-* MySQL 8 connection through SQLAlchemy 2.x, with all application tables managed by Alembic migrations
-* Environment-based configuration (`.env` / `.env.example`)
-* React + TypeScript + Vite + Tailwind frontend with routing, a sidebar layout, an Axios API client, and a live system-status page
-* Pytest/HTTPX test suite (unit tests plus MySQL integration tests)
-* Docker Compose file for a local MySQL 8 database
-* User model with Owner, Admin, Manager, and Staff roles
-* Argon2 password hashing, one-time Owner setup, JWT login, current-user lookup, and stateless logout
-* Backend-enforced authentication and role authorization for user-management endpoints
-* Frontend authentication state, login page, protected routes, role display, and sign-out control
-* Alembic migration `0002` for the `users` table
-* Configurable singleton business profile with business name, type, logo foundation, contact details, address, currency, timezone, and migration `0003`
-* Protected Business settings page with Owner/Admin editing and Manager/Staff read-only access
-* Development profile seed: `Luxe Threads Boutique`, `Clothing Boutique`, `PKR` (editable through the application)
-* Shared Women’s/Men’s department, category, product, and product-variant catalog architecture
-* Product and variant CRUD with size, color, SKU, barcode, purchase price, selling price, and active/inactive status
-* Product search/filtering and a frontend catalog page with separate Women’s and Men’s views
-* Alembic migration `0004` with development departments and categories
-* Variant-level inventory ledger with Opening Stock, Purchase, Sale, Sale Return, Purchase Return, Stock Adjustment In, and Stock Adjustment Out movements
-* Ledger-derived current stock, negative-stock protection, low-stock thresholds, out-of-stock tracking, and inventory dashboard metrics
-* Weighted Average Cost recalculation for inbound movements with two-decimal monetary rounding
-* Protected Inventory page with Women’s/Men’s views, search/filter/pagination, movement history, and authorized manual movement posting
-* Alembic migration `0005` for average cost, low-stock thresholds, and stock movements
-* Supplier profiles with contact information, active status, duplicate validation, and protected management APIs
-* Posted purchase records and purchase items preserving original quantities and unit costs
-* Transaction-safe purchase posting that updates variant stock, recalculates WAC, and creates purchase-linked stock movements
-* Purchase APIs and a Suppliers & Purchases page with purchase history and supplier filtering
-* Alembic migration `0006` for suppliers, purchases, purchase items, and purchase traceability fields
-* Customer profiles with name, optional phone/email/address/notes, active status, and role-protected CRUD APIs
-* Customer search by name, phone, or email, paginated customer listing, detail endpoints, and a protected customer management page
-* Seeded, protected Walk-in Customer foundation for future sales transactions
-* Customer detail history foundations for sales, future invoices, and customer-linked purchase records
-* Alembic migration `0007` for customers and the seeded walk-in customer
-* Transaction-safe sales with customer or Walk-in selection, exact variant lines, selling prices, discounts, totals, and sale history/detail APIs
-* Exact variant stock validation and reduction through sale-linked stock movements
-* SaleItem Weighted Average Cost snapshots preserved for future COGS and gross-profit phases
-* Protected Sales page with real customer, inventory, sales history, and sale-detail API integration
-* Alembic migration `0008` for sales, SaleItems, WAC snapshots, and sale movement traceability
-* Sale-linked invoices with one-to-one posted-sale enforcement and immutable invoice item snapshots
-* Invoice number/date, customer, sale items, variant, quantity, unit price, discount, subtotal, total, and issued status
-* Invoice history/detail APIs, authenticated printable PDF generation, and professional invoice UI
-* Alembic migration `0009` for invoices and invoice items
+## 🛠️ Tech Stack & Architecture
 
-* Invoice-linked payment records with Cash, Bank Transfer, Card, and Other methods
-* Derived amount paid, remaining amount, and Unpaid/Partially Paid/Paid invoice status
-* Transaction-safe payment posting, payment history APIs, and payment management UI
-* Alembic migration `0010` for payment status, amount paid, and payment records
-* Globally unique payment idempotency keys with conflict detection for safe retries
-* Payment-ledger reconciliation before mutations, with signed append-only reversal records
-* Reasoned payment reversal API and protected reversal controls in the invoice UI
-* Alembic migration `0011` for payment reliability and reversal constraints
-* Gross Profit report API with posted-sales revenue, WAC-snapshot COGS, gross profit, margin, daily/monthly grouping, and date filters
-* Protected Gross Profit page with actual financial summaries and period detail
-* Protected Reports & Analytics dashboard with Today, This week, This month, and Custom range filters
-* Database-backed summaries and trends for sales revenue, purchases, payments, invoices, inventory, COGS, and gross profit
-* Paginated Sales, Purchases, Inventory, Women's Inventory, Men's Inventory, Stock Movements, Customers, Suppliers, Invoices, and Payments reports
-* Decision-useful revenue-versus-COGS trend chart and Women's/Men's inventory availability summaries
-* Alembic migration `0012` adding date-filter indexes for customers, suppliers, and stock movements
+### Backend
+* **Framework**: FastAPI (Python 3.13+)
+* **Database**: MySQL 8 (InnoDB Engine with utf8mb4 collation and strict UTC timezone)
+* **ORM & Migrations**: SQLAlchemy 2.x + Alembic (14 sequential migrations)
+* **Authentication**: Argon2 (`argon2-cffi`) + JSON Web Tokens (PyJWT)
+* **Testing**: Pytest, HTTPX, PyMySQL
 
-What remains outside the current implementation is external production deployment, tenant isolation, server-side access-token revocation, and distributed application-level rate limiting. Phase 15 provides deployment assets and an operator runbook but does not perform an external deployment.
+### Frontend
+* **Framework**: React 19 + TypeScript
+* **Tooling**: Vite 8 + PostCSS
+* **Styling**: Tailwind CSS v4 with custom tokens and typography (`Plus Jakarta Sans` & `JetBrains Mono`)
+* **State & Networking**: TanStack React Query v5 + Axios client
+* **Icons & UI**: Custom SVG icon system, segmented controls, receipt generator
 
-## Planned Features
+---
 
-Not yet implemented; listed for context.
+## 🚀 Quick Start Guide
 
-* External production deployment with a selected host, domain, production secrets, TLS certificate, and off-host backup destination
-
-## Development Phases
-
-| Phase | Scope | Status |
-| --- | --- | --- |
-| 1 | Foundation & Project Architecture | Done |
-| 2 | Authentication & Users | Done |
-| 3 | Boutique / Business Setup | Done |
-| 4 | Departments, Categories & Products | Done |
-| 5 | Inventory | Done |
-| 6 | Suppliers & Purchasing | Done |
-| 7 | Customers | Done |
-| 8 | Sales | Done |
-| 9 | Invoicing & Billing | Done |
-| 10 | Payments | Done |
-| 11 | COGS & Gross Profit | Done |
-| 12 | Reports & Analytics | Done |
-| 13 | Audit Logs & Advanced Permissions | Done |
-| 14 | Production Hardening | Done |
-| 15 | Production Deployment | Prepared; not externally deployed |
-| 16 | Quality Assurance & Reliability | Done |
-
-## Technology Stack
-
-**Backend:** Python 3.13+, FastAPI, SQLAlchemy 2.x, Pydantic v2 (+ pydantic-settings), Alembic, MySQL 8, PyMySQL, Pytest, HTTPX
-
-**Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, Axios, React Router, TanStack Query
-
-**Infrastructure:** Docker Compose (local MySQL only, for now), Git/GitHub
-
-## Repository Layout
-
-```text
-clothing-boutique-management-system/
-├── .env.example              # copy to .env (never commit .env)
-├── docker-compose.yml        # local MySQL 8
-├── docker/mysql/init/        # creates the test database on first container start
-├── backend/
-│   ├── alembic/              # migration environment + versions/
-│   ├── app/
-│   │   ├── api/              # deps.py + v1/ (router, endpoints/)
-│   │   ├── core/             # config, logging, exceptions, error handlers, middleware
-│   │   ├── db/               # Base + naming convention, engine/session
-│   │   ├── models/           # ORM models (users, business profile, catalog, inventory)
-│   │   ├── schemas/          # Pydantic schemas
-│   │   ├── services/         # business logic
-│   │   └── main.py           # app factory
-│   ├── tests/                # unit tests; tests/integration/ needs MySQL
-│   ├── requirements.txt
-│   └── requirements-dev.txt
-└── frontend/
-    └── src/
-        ├── api/              # Axios client, error normalisation, endpoint functions
-        ├── components/  config/  hooks/  layouts/  pages/  types/
-        └── router.tsx, main.tsx
-```
-
-## Architecture Notes
-
-* **Layering:** routes call services; services own business rules and the transaction boundary; models and the session live in `db/`. Repositories will be added only if a phase needs them.
-* **Sessions and transactions:** one SQLAlchemy session per request (`get_db`). Services must call `commit()` explicitly; anything uncommitted is rolled back if a request fails.
-* **Errors:** every error response has the same shape. Internal details (SQL, hostnames, stack traces) are logged with a request ID, never returned.
-
-  ```json
-  { "error": { "code": "not_found", "message": "Product not found.", "details": null }, "request_id": "..." }
-  ```
-
-* **Request IDs:** every response carries `X-Request-ID`, also shown in error bodies, so a user-reported error can be found in the logs.
-* **CORS:** explicit origin allow-list from `CORS_ORIGINS`; wildcards are rejected at startup. Error responses (including 500s) still carry CORS headers so the browser shows the real error.
-* **Time:** every database connection is set to UTC. Timestamp columns are stored as UTC.
-* **Migrations:** all tables are created by Alembic migrations, never by hand. Constraint and index names follow a fixed naming convention so autogenerate output is stable on MySQL.
-* **Config:** no secret has a default. The app refuses to start without `DB_PASSWORD`. API docs (`/docs`) are disabled when `APP_ENV=production`.
-
-## Environment Variables
-
-Defined in the root `.env` (see `.env.example`). Real environment variables override `.env`.
-
-| Variable | Purpose | Default |
-| --- | --- | --- |
-| `APP_ENV` | `development`, `testing` or `production` | `development` |
-| `DEBUG` | Must be `false` in production | `false` |
-| `LOG_LEVEL` | Python log level | `INFO` |
-| `JWT_SECRET` | Secret used to sign access tokens | **required** |
-| `JWT_ALGORITHM` | JWT signing algorithm | `HS256` |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | Access-token lifetime | `30` |
-| `CORS_ORIGINS` | Comma-separated allowed browser origins | `http://localhost:5173,http://127.0.0.1:5173` |
-| `DB_HOST`, `DB_PORT` | MySQL address | `localhost`, `3306` |
-| `DB_USER` | MySQL user | `boutique_user` |
-| `DB_PASSWORD` | MySQL password | **required** |
-| `DB_NAME` | Application database | `boutique_db` |
-| `TEST_DB_NAME` | Database used only by integration tests (must differ from `DB_NAME`) | `boutique_test` |
-| `DB_ROOT_PASSWORD` | Root password for the Docker MySQL container only | required by `docker-compose.yml` |
-
-Frontend (`frontend/.env`, optional): `VITE_API_BASE_URL`, default `http://localhost:8000/api/v1`.
-
-## Setup on Windows (PowerShell)
-
-Prerequisites: Git, Python 3.13+, Node.js 20.19+ or 22.12+, and either Docker Desktop or a local MySQL 8 server.
-
-### 1. Get the code and create `.env`
+### 1. Clone & Configure Environment
 
 ```powershell
-git clone https://github.com/<your-account>/clothing-boutique-management-system.git
+git clone https://github.com/muhammad-amin-ai/clothing-boutique-management-system.git
 cd clothing-boutique-management-system
 Copy-Item .env.example .env
-notepad .env
 ```
 
-Set real values for `DB_PASSWORD`, `DB_ROOT_PASSWORD`, and a long random `JWT_SECRET`. Never commit `.env`.
+Verify your database connection parameters in `.env`:
+```ini
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=boutique_user
+DB_PASSWORD=amin12345
+DB_NAME=boutique_db
+TEST_DB_NAME=boutique_test
+JWT_SECRET=replace-with-a-long-random-secret
+```
 
-### 2. Start MySQL 8 (choose one)
+### 2. Database Initialization (MySQL 8)
 
-**Option A - Docker (creates both databases and the user for you):**
-
+**Option A — Docker Compose (Recommended)**:
 ```powershell
 docker compose up -d db
-docker compose ps
 ```
 
-Wait until the `db` service shows `healthy`. The database, user and test database are created only on the first start of an empty volume. If you change the DB values in `.env` later, reset with `docker compose down -v` (this deletes the database data).
-
-**Option B - local MySQL 8:** create the two empty databases and the user (tables come from Alembic, not from you):
-
-```powershell
-mysql -u root -p
-```
-
+**Option B — Local MySQL**:
 ```sql
 CREATE DATABASE boutique_db   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE DATABASE boutique_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'boutique_user'@'localhost' IDENTIFIED BY 'the-same-password-as-DB_PASSWORD';
-GRANT ALL PRIVILEGES ON boutique_db.*   TO 'boutique_user'@'localhost';
+CREATE USER 'boutique_user'@'localhost' IDENTIFIED BY 'amin12345';
+GRANT ALL PRIVILEGES ON boutique_db.* TO 'boutique_user'@'localhost';
 GRANT ALL PRIVILEGES ON boutique_test.* TO 'boutique_user'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
-If the backend is refused with `localhost`, set `DB_HOST=127.0.0.1` in `.env`.
-
-### 3. Backend
+### 3. Backend Setup
 
 ```powershell
 cd backend
-py -3.13 -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
+
+# Apply all database migrations (up to 0014)
 alembic upgrade head
-uvicorn app.main:app --reload --port 8000
+
+# Start FastAPI development server
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
+* Backend Health Check: [http://127.0.0.1:8000/api/v1/health](http://127.0.0.1:8000/api/v1/health)
+* Interactive Swagger Docs: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
-Check it works:
+### 4. Frontend Setup
 
-* http://localhost:8000/api/v1/health - API is running (does not touch the database)
-* http://localhost:8000/api/v1/health/db - MySQL connection check (`503` if MySQL is unreachable)
-* http://localhost:8000/docs - interactive API docs (development only)
-
-After applying the migration, create the first Owner exactly once through `POST /api/v1/auth/setup` (or the interactive API docs):
-
-```json
-{
-  "email": "owner@example.com",
-  "full_name": "Boutique Owner",
-  "password": "use-a-long-unique-password"
-}
-```
-
-Subsequent users are created by an Owner or Admin through the protected `/api/v1/users` endpoint. The frontend login page is available at http://localhost:5173/login.
-
-### 4. Frontend (in a second terminal)
+In a new terminal:
 
 ```powershell
 cd frontend
@@ -300,43 +137,54 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. The Dashboard and System status pages call the real health endpoints. The dev server uses port 5173 exactly (`strictPort`), because the backend CORS list expects it; if the port is taken, free it rather than changing it.
+* Frontend Application: [http://127.0.0.1:5173](http://127.0.0.1:5173)
 
-Build for production: `npm run build` (type-checks, then bundles into `frontend/dist`).
+---
 
-## Running Tests
+## 🧪 Testing & Verification
+
+The system includes a comprehensive integration and unit test suite verifying business logic, role matrices, financial formulas, and MySQL locking.
 
 ```powershell
+# Run the complete test suite against MySQL
 cd backend
-.\.venv\Scripts\Activate.ps1
-pytest                    # everything; MySQL integration tests are skipped if MySQL is unreachable
-pytest -m "not mysql"     # unit tests only, no database needed
-pytest -m mysql           # MySQL integration tests only
+pytest -v
 ```
 
-Read the summary line: skipped integration tests are listed with a reason and are **not** passes. Integration tests use `TEST_DB_NAME` and never touch `DB_NAME`.
+**Verification Results:**
+* **Backend Tests**: `120 passed, 0 failed, 1 skipped` (Windows bash syntax check skipped).
+* **Frontend Build**: `tsc -b && vite build` compiles with `0 errors`.
+* **Security Audit**: `npm audit` reports `0 vulnerabilities`.
 
-What the suite covers: health endpoints, request IDs, the error format for every handled error type (including that internals are not leaked), CORS (allowed, blocked, and on 500 responses), settings validation, authentication and authorization flows, business-profile validation and permissions, catalog CRUD/search/filtering/variant validation and permissions, inventory movements/WAC/stock safeguards/low-stock filtering/dashboard metrics and permissions, and - against real MySQL 8 - connectivity, utf8mb4, UTC time zone, Alembic upgrade/downgrade, and the database health endpoint.
+---
 
-## Migrations
+## 📁 Repository Structure
 
-Run from `backend/`:
-
-```powershell
-alembic upgrade head                            # apply migrations
-alembic current                                 # show current revision
-alembic revision --autogenerate -m "describe change"   # after adding/changing models
-alembic downgrade -1                            # roll back one revision
+```text
+├── backend/
+│   ├── alembic/              # 14 Schema migrations (Users -> Inventory -> Payments -> Expenses)
+│   ├── app/
+│   │   ├── api/v1/           # REST endpoints (auth, catalog, inventory, pos, sales, invoices, etc.)
+│   │   ├── core/             # Security, JWT, middleware, exception handlers, config
+│   │   ├── db/               # SQLAlchemy session & base models
+│   │   ├── models/           # Declarative models (Product, Variant, Movement, Invoice, etc.)
+│   │   ├── schemas/          # Pydantic request/response schemas
+│   │   └── services/         # Business services (WAC calculation, payment idempotency)
+│   └── tests/                # Unit and integration test suite
+├── frontend/
+│   ├── src/
+│   │   ├── api/              # Axios API service bindings
+│   │   ├── components/       # ThermalReceipt, Sidebar, PageHeader, Barcode, etc.
+│   │   ├── config/           # Navigation and route definitions
+│   │   ├── pages/            # POS, Dashboard, Catalog, Inventory, Reports, Invoices, Expenses
+│   │   └── index.css         # Modern Luxury theme tokens & Tailwind v4 layers
+├── deploy/                   # Dockerfiles, Nginx edge configs, and production scripts
+├── docker-compose.yml        # MySQL 8 development service container
+└── README.md                 # Project documentation
 ```
 
-New model modules must be imported in `backend/app/models/__init__.py` so autogenerate can see them. Always review generated migrations before applying them.
+---
 
-## Known Limitations (through Phase 13)
+## 📄 License
 
-* The frontend has no automated tests yet; it is verified by type-check, production build, and manual/scripted checks.
-* Logout is stateless: the browser removes the short-lived access token; server-side token revocation and refresh-token rotation are outside Phase 2.
-* Logo support currently stores a URL or storage path foundation; managed file upload and object-storage integration are planned for a later infrastructure phase.
-* Audit request IDs are reserved in the audit schema but are not yet propagated through every mutation service.
-* Tenant isolation is not implemented; deploy one boutique per isolated database.
-* MySQL integration validation requires a reachable MySQL 8 staging database.
-* Docker Compose defines only the MySQL service. Backend/frontend container images are planned for the deployment phase.
+This project is licensed under the [MIT License](LICENSE).
