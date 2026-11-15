@@ -1,73 +1,100 @@
-# Boutique Management System
+<div align="center">
 
-A web-based retail management and Point of Sale (POS) platform built specifically for clothing boutiques. The application handles counter checkout, inventory tracking with Weighted Average Cost (WAC) valuation, multi-variant apparel catalogs, supplier purchasing, invoicing, payments, customer management, and financial reporting.
+# 🧵 Luxe Threads — Boutique Management System
 
----
+### A modern Point of Sale (POS), Inventory Ledger & Retail Management Suite for Apparel Boutiques.
 
-## Features
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![React 19](https://img.shields.io/badge/React_19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript_5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![MySQL 8](https://img.shields.io/badge/MySQL_8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com)
+[![Python 3.13](https://img.shields.io/badge/Python_3.13-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg?style=flat-square)](LICENSE)
 
-### 1. Point of Sale (POS) Counter
-* **Barcode Scanner Support**: Quickly add items to cart via USB/Bluetooth barcode scanner or SKU entry.
-* **Customer Selection**: Tag sales to registered customers or default to walk-in counter clients.
-* **Payment Settlement**: Supports Cash, Credit/Debit Card, and Bank Transfer with automated cash-tendered change calculation.
-* **Thermal Receipts**: Generates clean 80mm receipts with instant browser print integration.
+[Features](#-key-features) • [Tech Stack](#-tech-stack) • [Quick Start](#-quick-start) • [Credentials](#-default-credentials) • [Testing](#-testing--quality)
 
-### 2. Catalog & Apparel Variants
-* **Structured Hierarchy**: Department (Women's / Men's) → Category → Product → Variants.
-* **Variant Tracking**: Manage distinct sizes, colors, barcodes, purchase prices, and selling prices under a single parent product.
-* **Barcode Label Generator**: Built-in price tag preview and label printing.
-
-### 3. Inventory Ledger & Costing
-* **Strict Audit Ledger**: Every stock change is recorded as an immutable movement (Opening Stock, Purchase, Sale, Return, or Adjustment).
-* **Negative Stock Prevention**: Transactions are verified at the database level to ensure variants cannot fall below zero.
-* **Weighted Average Cost (WAC)**: Automatically recalculates unit costs upon receiving supplier inventory and snapshots cost on every sale item for precise Gross Margin and COGS calculation.
-* **Reorder Alerts**: Flags variants at or below defined low-stock thresholds.
-
-### 4. Purchasing & Suppliers
-* Manage vendor profiles, purchase orders, and stock receipts.
-* Auto-updates on-hand inventory and recalculates inventory valuations upon receiving orders.
-
-### 5. Invoicing & Payment Reconciliation
-* Generates unique sequential invoices for counter and customer sales.
-* Tracks partial payments, paid-in-full statuses, and remaining balances.
-* **Payment Idempotency**: Prevents accidental duplicate charges on retried requests.
-* **Payment Reversals**: Allows authorized staff to issue reasoned payment reversals with audit tracking.
-
-### 6. Returns & Operating Expenses
-* Process customer returns with optional restocking to inventory.
-* Record day-to-day operating expenses (utilities, rent, packaging, marketing) for clear operational accounting.
-
-### 7. User Roles & Security
-* Multi-tier role permissions: `Owner`, `Admin`, `Manager`, and `Staff`.
-* Passwords secured using Argon2 password hashing.
-* Stateless JSON Web Token (JWT) bearer authentication with automatic expiration.
+</div>
 
 ---
 
-## Tech Stack
+## 📌 Overview
 
-* **Backend**: Python 3.13, FastAPI, SQLAlchemy 2.0, Alembic, PyMySQL
-* **Database**: MySQL 8.0 (InnoDB engine, utf8mb4 encoding, strict UTC timezone)
-* **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4, TanStack React Query
-* **Icons & UI**: Custom SVG icon system, responsive sidebar layout, luxury-inspired color palette
+**Luxe Threads** is an end-to-end management platform engineered specifically for clothing boutiques and apparel retailers. Built to bridge front-of-house checkout speed with back-of-house accounting accuracy, it provides automated **Weighted Average Cost (WAC)** valuation, immutable inventory movement auditing, multi-variant sizing matrices, and seamless thermal receipt settlement.
+
+The interface is crafted in a **Modern Luxury Boutique** aesthetic — pairing Deep Emerald accents (`#064e3b`) and Warm Alabaster canvas (`#f8f7f4`) with subtle champagne brass touches for an executive, clutter-free experience.
 
 ---
 
-## Local Setup
+## ✨ Key Features
 
-### Prerequisites
-* Python 3.13+
-* Node.js 20+ and npm
-* MySQL 8.0 (running locally or via Docker)
+### 🛒 Point of Sale (POS) Counter
+* **Barcode Scanner Integration**: Instantly register items with physical USB/Bluetooth barcode readers or live SKU search.
+* **Smart Customer Allocation**: Select registered clients or transact directly with counter Walk-in customers.
+* **Flexible Payments**: Supports Cash, Card, and Bank Transfer with automated cash-tendered change computation.
+* **Thermal Receipts**: Generates crisp, standardized 80mm receipts with one-click browser print integration.
 
-### 1. Database Setup
+### 👗 Multi-Variant Apparel Catalog
+* **Dual Department Architecture**: Dedicated Women's and Men's departmental views built on a unified catalog database.
+* **Size & Color Matrices**: Track multiple SKUs, sizes, colors, purchase prices, and selling prices under each parent item.
+* **Barcode Label Generation**: Built-in barcode generator and printable price tag labels.
 
-Using Docker:
+### 📦 Inventory Ledger & WAC Costing
+* **Double-Entry Style Ledger**: Every single stock delta is recorded as an immutable ledger movement (`Purchase`, `Sale`, `Return`, `Adjustment`).
+* **Zero Negative Stock**: Database-level locks prevent selling or adjusting below physical inventory quantities.
+* **Automated WAC Valuation**: Weighted Average Cost is calculated on inbound supplier shipments and snapshotted per sale item for exact COGS & gross margin accuracy.
+* **Stock Alert Monitor**: Highlights variants at or beneath defined low-stock reorder thresholds.
+
+### 💳 Invoicing & Payment Reliability
+* **Sequential Invoicing**: Auto-numbers sales invoices with immutable line item snapshots.
+* **Idempotency Keys**: Guarantees network retries cannot accidentally double-charge customers.
+* **Payment Reversals**: Authorized staff can reverse payments with reason logging and ledger tracking.
+
+### 🔄 Returns & Operating Expenses
+* **Customer Returns**: Process returns with optional automatic restocking into inventory.
+* **Operating Expense Tracker**: Categorize daily operating outflows (rent, utilities, packaging, marketing) for complete financial health tracking.
+
+### 🛡️ Enterprise Security (RBAC)
+* **Granular Permissions**: Role-Based Access Control (`Owner`, `Admin`, `Manager`, `Staff`).
+* **Argon2 Hashing**: Industry-standard Argon2 password hashing.
+* **Stateless JWT**: Short-lived JSON Web Tokens with strict cryptographic signature verification.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend API** | FastAPI, Python 3.13, Pydantic v2, PyJWT |
+| **ORM & Migrations** | SQLAlchemy 2.0 (Strict Types), Alembic, PyMySQL |
+| **Database** | MySQL 8.0 (InnoDB, utf8mb4 encoding, strict UTC timestamps) |
+| **Frontend SPA** | React 19, TypeScript 5.7, Vite 8 |
+| **Styling** | Tailwind CSS v4, Plus Jakarta Sans, JetBrains Mono |
+| **Data Fetching** | TanStack React Query v5, Axios |
+| **DevOps / Containers** | Docker, Docker Compose, Nginx |
+
+---
+
+## ⚡ Quick Start
+
+### 1. Prerequisites
+Ensure you have **Python 3.13+**, **Node.js 20+**, and **MySQL 8.0** (or Docker).
+
+### 2. Clone & Environment Setup
+```bash
+git clone https://github.com/muhammad-amin-ai/clothing-boutique-management-system.git
+cd clothing-boutique-management-system
+cp .env.example .env
+```
+
+### 3. Spin Up Database
+
+**Via Docker (Fastest):**
 ```bash
 docker compose up -d db
 ```
 
-Or on local MySQL:
+**Via Local MySQL:**
 ```sql
 CREATE DATABASE boutique_db   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE DATABASE boutique_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -77,108 +104,93 @@ GRANT ALL PRIVILEGES ON boutique_test.* TO 'boutique_user'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
-### 2. Backend Setup
-
+### 4. Start Backend API
 ```bash
-# Navigate to backend directory
 cd backend
-
-# Create and activate virtual environment
 python -m venv .venv
 
-# Windows
+# Windows:
 .\.venv\Scripts\Activate.ps1
-# macOS / Linux
+# macOS/Linux:
 source .venv/bin/activate
 
-# Install dependencies
 pip install -r requirements-dev.txt
-
-# Run migrations
 alembic upgrade head
-
-# Start API server
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
+* API Health Check: `http://127.0.0.1:8000/api/v1/health`
+* Interactive API Documentation: `http://127.0.0.1:8000/docs`
 
-The API will be available at `http://127.0.0.1:8000`  
-Interactive Swagger docs: `http://127.0.0.1:8000/docs`
-
-### 3. Frontend Setup
-
-In a new terminal:
-
+### 5. Start Frontend App
 ```bash
-# Navigate to frontend directory
+# In a separate terminal:
 cd frontend
-
-# Install packages
 npm install
-
-# Start Vite dev server
 npm run dev
 ```
-
-Open `http://127.0.0.1:5173` in your browser.
-
----
-
-## Default Login Credentials
-
-A default owner account is pre-configured for local evaluation:
-
-* **Email**: `test@example.com`
-* **Password**: `test12345`
-* **Role**: `Owner` (Full system access)
-
-*(You can also click the "Fill Credentials" button on the sign-in page to auto-populate the fields.)*
+Open **`http://127.0.0.1:5173`** in your browser.
 
 ---
 
-## Running Tests
+## 🔑 Default Credentials
 
-### Backend Unit & Integration Tests
+For local development and testing, a seeded owner profile is available:
+
+| Attribute | Value |
+| :--- | :--- |
+| **Email** | `test@example.com` |
+| **Password** | `test12345` |
+| **Role** | `Owner` (Full access) |
+
+*(A **"Fill Credentials"** shortcut is also present on the login card for one-click testing.)*
+
+---
+
+## 🧪 Testing & Quality
+
+Run the full integration test suite against the live MySQL test database:
+
 ```bash
+# Backend test suite (120 test cases)
 cd backend
 pytest -v
-```
 
-### Frontend Build & Type Check
-```bash
+# Frontend type check & production build
 cd frontend
 npm run build
 ```
 
 ---
 
-## Project Structure
+## 📂 Repository Layout
 
 ```text
+clothing-boutique-management-system/
 ├── backend/
-│   ├── alembic/              # Database schema migrations
+│   ├── alembic/              # Database migration versions (0001 → 0014)
 │   ├── app/
-│   │   ├── api/v1/           # API routes (auth, catalog, inventory, pos, sales, reports)
-│   │   ├── core/             # Security, JWT tokens, config, exception handling
-│   │   ├── db/               # Database engine and session setup
-│   │   ├── models/           # SQLAlchemy models
-│   │   ├── schemas/          # Pydantic validation schemas
-│   │   └── services/         # Business logic (inventory ledger, WAC calculation)
-│   └── tests/                # Test suite
+│   │   ├── api/v1/           # REST endpoints (auth, catalog, inventory, pos, reports)
+│   │   ├── core/             # Security, JWT tokens, config, exception handlers
+│   │   ├── db/               # Database engine & session lifecycle
+│   │   ├── models/           # SQLAlchemy Declarative models
+│   │   ├── schemas/          # Pydantic input/output validation
+│   │   └── services/         # Core business logic (WAC, inventory, payment ledger)
+│   └── tests/                # Automated integration & unit test suite
 ├── frontend/
 │   ├── src/
-│   │   ├── api/              # Axios API clients
-│   │   ├── components/       # Reusable UI components (POS receipt, sidebar, badges)
-│   │   ├── pages/            # View pages (POS, Dashboard, Inventory, Catalog, Invoices)
-│   │   └── index.css         # Theme tokens and Tailwind CSS styles
+│   │   ├── api/              # Axios service endpoints
+│   │   ├── components/       # POS Thermal Receipt, Sidebar, Barcode, Status Badges
+│   │   ├── pages/            # POS Counter, Catalog, Inventory Ledger, Analytics
+│   │   └── index.css         # Modern Luxury theme tokens & styles
 │   ├── package.json
 │   └── vite.config.ts
-├── deploy/                   # Production Dockerfiles and deployment configs
-├── docker-compose.yml        # Development MySQL container
+├── deploy/                   # Production Dockerfiles, backup scripts & Nginx configs
+├── docker-compose.yml        # Development MySQL 8 container configuration
 └── README.md
 ```
 
 ---
 
-## License
+## 📄 License
 
-This project is licensed under the MIT License.
+This project is licensed under the [MIT License](LICENSE).
