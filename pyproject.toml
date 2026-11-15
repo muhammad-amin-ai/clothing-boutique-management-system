@@ -1,0 +1,10 @@
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "BLE", "DTZ", "RUF", "TRY"]
+ignore = ["B008", "TRY003"]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/app/models/*.py" = ["F821"]
+"backend/tests/*.py" = ["E402"]

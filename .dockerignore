@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+frontend/node_modules
+frontend/dist
+backend/.pytest_cache
+backend/.ruff_cache
+backend/**/__pycache__
+backend/**/*.pyc
+*.db
+backups

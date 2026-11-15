@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==9.1.1
+# Used by FastAPI's TestClient and for direct HTTP tests.
+httpx==0.28.1
+# Backend linting and formatting.
+ruff==0.16.8
